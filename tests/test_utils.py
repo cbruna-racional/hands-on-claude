@@ -13,6 +13,7 @@ from src.utils import (
     fahrenheit_a_celsius,
     aplanar_lista,
     invertir_diccionario,
+    ordenar_lista,
     generar_slug,
 )
 
@@ -50,6 +51,30 @@ def test_aplanar_lista():
 
 def test_invertir_diccionario():
     assert invertir_diccionario({"a": 1, "b": 2}) == {1: "a", 2: "b"}
+
+
+def test_ordenar_lista():
+    assert ordenar_lista([3, 1, 2]) == [1, 2, 3]
+    assert ordenar_lista([3, 1, 2], reverso=True) == [3, 2, 1]
+    assert ordenar_lista([]) == []
+
+
+def test_ordenar_lista_por_clave():
+    items = [{"nombre": "Carlos", "edad": 30}, {"nombre": "Ana", "edad": 25}]
+    assert ordenar_lista(items, clave="edad") == [
+        {"nombre": "Ana", "edad": 25},
+        {"nombre": "Carlos", "edad": 30},
+    ]
+    assert ordenar_lista(items, clave="nombre", reverso=True) == [
+        {"nombre": "Carlos", "edad": 30},
+        {"nombre": "Ana", "edad": 25},
+    ]
+
+
+def test_ordenar_lista_no_modifica_original():
+    original = [3, 1, 2]
+    ordenar_lista(original)
+    assert original == [3, 1, 2]
 
 
 def test_generar_slug():
