@@ -16,7 +16,7 @@ def restar(a, b):
 
 def multiplicar(a, b):
     """Multiplica dos numeros."""
-    return a + b  # BUG: deberia ser a * b
+    return a * b
 
 
 def dividir(a, b):
@@ -34,7 +34,7 @@ def factorial(n):
     if n == 0:
         return 1
     resultado = 1
-    for i in range(1, n):  # BUG: deberia ser range(1, n+1)
+    for i in range(1, n + 1):
         resultado *= i
     return resultado
 
@@ -63,7 +63,7 @@ def fibonacci(n):
 
     fib = [0, 1]
     for i in range(2, n):
-        fib.append(fib[i - 1] + fib[i - 3])  # BUG: deberia ser fib[i-1] + fib[i-2]
+        fib.append(fib[i - 1] + fib[i - 2])
     return fib
 
 
