@@ -57,6 +57,24 @@ def buscar_patron(texto, patron):
     return re.findall(patron, texto)
 
 
+def ordenar_lista(lista, clave=None, reverso=False):
+    """Ordena una lista de elementos o de diccionarios.
+
+    Args:
+        lista: Lista a ordenar.
+        clave: Clave a usar cuando los elementos son diccionarios.
+        reverso: Si es True, ordena de mayor a menor.
+
+    Returns:
+        Nueva lista ordenada (no modifica la original).
+    """
+    if not lista:
+        return []
+    if clave is not None:
+        return sorted(lista, key=lambda x: x[clave], reverse=reverso)
+    return sorted(lista, reverse=reverso)
+
+
 def generar_slug(texto):
     """Genera un slug URL-friendly a partir de un texto."""
     texto = texto.lower().strip()
